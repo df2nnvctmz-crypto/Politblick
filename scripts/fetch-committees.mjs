@@ -62,6 +62,16 @@ async function main() {
 }
 
 main().catch((e) => {
+  // abgeordnetenwatch's CDN challenge (see fetchJson) blocks this job too, and unlike votes and
+  // sidejobs the Bundestag publishes no machine-readable committee membership list to fall back
+  // on. Assignments barely change mid-term, so keep the committed snapshot and stay green
+  // rather than failing every week; any other error still fails the job.
+  if (e?.permanent) {
+    console.warn(`abgeordnetenwatch.de is unavailable: ${e.message}`);
+    console.warn('Keeping the existing committees.json snapshot unchanged.');
+    if (process.env.GITHUB_ACTIONS) console.log('::warning title=fetch-committees skipped::abgeordnetenwatch.de unavailable; committees.json left unchanged.');
+    return;
+  }
   console.error(e);
   process.exit(1);
 });

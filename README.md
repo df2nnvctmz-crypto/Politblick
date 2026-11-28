@@ -7,11 +7,11 @@ this repo, and served as static JSON — so visitor traffic never reaches the up
 
 | Script | Source | Writes | Schedule |
 | --- | --- | --- | --- |
-| `fetch-core.mjs` | abgeordnetenwatch | `public/data/roster,polls,poll-results.json` | every 4 h |
-| `fetch-sidejobs.mjs` | abgeordnetenwatch | `public/data/sidejobs.json` | daily |
+| `fetch-core.mjs` | abgeordnetenwatch, fallback bundestag.de | `public/data/roster,polls,poll-results.json` | every 4 h |
+| `fetch-sidejobs.mjs` | abgeordnetenwatch, fallback bundestag.de | `public/data/sidejobs.json` | daily |
 | `fetch-lobbyregister.mjs` | Lobbyregister API v2 | `data/lobby-register.json` | weekly |
 | `fetch-parteispenden.mjs` | bundestag.de (HTML) | `public/data/party-donations.json` | daily |
-| `fetch-committees.mjs` | abgeordnetenwatch | `public/data/committees.json` | weekly |
+| `fetch-committees.mjs` | abgeordnetenwatch (keeps snapshot if unreachable) | `public/data/committees.json` | weekly |
 | `fetch-hearings.mjs` | bundestag.de (HTML) | `data/hearings.json` | every 4 h, incremental (full re-crawl weekly) |
 | `build-hearings.mjs` | *(no network)* | `public/data/hearings.json` | after `fetch-hearings` and `fetch-lobbyregister` |
 | `fetch-history.mjs` | abgeordnetenwatch | `public/data/vote-history.json` | manual (`workflow_dispatch`) |
@@ -23,6 +23,29 @@ this repo, and served as static JSON — so visitor traffic never reaches the up
 
 `data/` is **not** served — it holds the ~5 MB register snapshot that only the derive step
 reads. Only `public/data/` reaches the browser.
+
+### Fallback when abgeordnetenwatch is unreachable
+
+Since late November 2026 abgeordnetenwatch's API answers automated clients with a BunnyCDN bot
+challenge (`HTTP 403` with a `cdn-challenge` header). `fetchJson` recognises that and fails at
+once, and `fetch-core` and `fetch-sidejobs` then rebuild the same files from the Bundestag's own
+publications (`scripts/lib/bundestag*.mjs`):
+
+- **Votes:** the XLSX file of every namentliche Abstimmung, from the vote list on bundestag.de.
+  A vote abgeordnetenwatch already published keeps its entry and result unchanged; the official
+  file is only used to cross-check the member matching, vote by vote. A vote that is new gets an
+  entry built from the file, with a synthetic id (`21113001` = term 21, session 113, vote 1) and
+  no topics, summary or Drucksachen, since those are abgeordnetenwatch's editorial additions.
+- **Roster:** the member list of the newest vote file. Existing members keep their ids, so every
+  URL stays valid; new members get their id from the official MdB-Stammdaten.
+- **Sidejobs:** the "Veröffentlichungspflichtige Angaben" on each member's profile page, merged
+  onto the snapshot so existing entries keep their ids and topics.
+
+Strict guards (ballots per file, roster churn, share of known votes that match, share of
+disclosures that vanish) stop the job instead of publishing data from a page whose format
+changed. The run is marked with a warning annotation, and `meta.json` records
+`coreSource`/`sidejobsSource`. Once abgeordnetenwatch answers again, everything is rebuilt from
+it as before; polls that only existed in the fallback then return under abgeordnetenwatch's ids.
 
 ### The vote archive, and why it is not on a schedule
 

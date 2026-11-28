@@ -110,6 +110,11 @@ check(
   `index weeks do not match the sitting weeks newest-first`,
 );
 
+const latestDonationDate = donations.reduce((max, d) => {
+  const when = donationDate(d);
+  return when && (max === null || when > max) ? when : max;
+}, null);
+
 for (let i = 0; i < weekKeys.length; i++) {
   const weekKey = weekKeys[i];
   const w = `[${weekKey}]`;
@@ -209,7 +214,12 @@ for (let i = 0; i < weekKeys.length; i++) {
   // a week that is still running (or just ended) is routinely empty. The recount above still
   // checks its count and sum exactly.
   const isNewestWeek = i === weekKeys.length - 1;
-  if (i > 0 && !isNewestWeek) check(issue.donations.count > 0,`${w} no donations, but only the term's first sitting week may be donation-less`);
+  // So is every week that starts after the newest published donation: there is nothing to
+  // partition yet. Real case: the Bundestag published no large donation between 28 Oct and
+  // 28 Nov 2026, so the 9 Nov week was empty once the 23 Nov week existed. A donation-less week
+  // in the middle of the feed is still flagged, which is the partitioning bug this guards against.
+  const afterNewestDonation = latestDonationDate !== null && weekKey > latestDonationDate;
+  if (i > 0 && !isNewestWeek && !afterNewestDonation) check(issue.donations.count > 0,`${w} no donations, but only the term's first sitting week may be donation-less`);
 }
 
 console.log(`${weekKeys.length} weeks cross-checked against an independent recount of ${polls.length} polls and ${donations.length} donations`);
