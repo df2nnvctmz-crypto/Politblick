@@ -176,10 +176,24 @@ export async function fetchJson(url, attempts = 5, init = {}) {
         attempt--; // doesn't count against the generic-error attempt budget
         continue;
       }
+      // abgeordnetenwatch.de sits behind BunnyCDN, whose "Shield" can answer with a JavaScript
+      // proof-of-work challenge page instead of the API response. Retrying can't get past that
+      // (it's a per-client block, not a transient error), so fail at once with a message that
+      // says what happened instead of five backoff rounds ending in a bare "HTTP 403".
+      if (res.status === 403 && res.headers.get('cdn-challenge')) {
+        const err = new Error(
+          `HTTP 403 for ${url}: blocked by the host's BunnyCDN bot challenge (cdn-challenge header set). ` +
+            'This is an upstream access block, not a bug in this script — the API host has to allowlist ' +
+            'automated access (or drop the challenge for /api/) before this job can succeed again.',
+        );
+        err.permanent = true;
+        throw err;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       return await res.json();
     } catch (e) {
       lastError = e;
+      if (e?.permanent) break;
       if (attempt < attempts - 1) {
         await sleep(1000 * 2 ** attempt);
       }
