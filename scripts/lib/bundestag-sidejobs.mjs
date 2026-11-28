@@ -64,8 +64,8 @@ export function mergeMemberDisclosures(mandateId, prevEntries, btEntries) {
     });
     added++;
   }
-  const dropped = prevEntries.length - used.size;
-  return { entries: out, added, dropped };
+  const droppedEntries = prevEntries.filter((_, i) => !used.has(i));
+  return { entries: out, added, dropped: droppedEntries.length, droppedEntries };
 }
 
 export async function fetchSidejobsFromBundestag() {
@@ -84,6 +84,8 @@ export async function fetchSidejobsFromBundestag() {
   const result = {};
   const found = new Set();
   let unparseable = 0;
+  const unmatchedPages = [];
+  const droppedEntries = [];
   let added = 0;
   let dropped = 0;
   let done = 0;
@@ -91,8 +93,11 @@ export async function fetchSidejobsFromBundestag() {
     await pace();
     const html = await fetchBundestag(url);
     const name = parseProfileName(html);
-    const surname = name ? name.replace(/\([^)]*\)/g, '').trim().split(/\s+/).pop() : '';
-    const member = name ? match({ displayName: name, surname, firstName: name.split(/\s+/)[0], party: null }) : null;
+    // "Prof. Dr. Anna Rathert (Fulda)" → first names ["Anna"], surname "Rathert".
+    const tokens = (name || '').replace(/\([^)]*\)/g, ' ').replace(/\b(Prof|Dr|Frhr|Freiherr)\.?(?=\s|$)/g, ' ').trim().split(/\s+/);
+    const surname = tokens[tokens.length - 1] ?? '';
+    const member = name ? match({ displayName: name, surname, firstName: tokens.slice(0, -1).join(' '), party: null }) : null;
+    if (!member) unmatchedPages.push({ url, name });
     if (!member || found.has(member.mandateId)) continue; // former member, or a duplicate listing
     const disclosures = parseDisclosures(html);
     if (disclosures === null) {
@@ -106,6 +111,7 @@ export async function fetchSidejobsFromBundestag() {
     const merged = mergeMemberDisclosures(member.mandateId, prev[member.mandateId] ?? [], disclosures);
     added += merged.added;
     dropped += merged.dropped;
+    for (const d of merged.droppedEntries) droppedEntries.push({ member: member.name, ...d });
     if (merged.entries.length > 0) result[member.mandateId] = merged.entries;
     done++;
     if (done % 50 === 0) console.log(`  ${done} members…`);
@@ -120,6 +126,10 @@ export async function fetchSidejobsFromBundestag() {
     throw new Error(`${missing.length} members without a profile page and ${unparseable} unparseable — the page format probably changed.`);
   }
   const prevTotal = Object.values(prev).reduce((n, l) => n + l.length, 0);
+  if (process.env.BT_DEBUG_FILE) {
+    const { writeFileSync } = await import('node:fs');
+    writeFileSync(process.env.BT_DEBUG_FILE, JSON.stringify({ unmatchedPages, droppedEntries }, null, 1));
+  }
   if (dropped > prevTotal * MAX_DROPPED_SHARE) {
     throw new Error(`${dropped} of ${prevTotal} existing disclosures would disappear — the page format probably changed.`);
   }

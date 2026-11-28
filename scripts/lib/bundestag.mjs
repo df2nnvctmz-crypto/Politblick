@@ -18,6 +18,9 @@
 // through, and the profile pages are HTML. So every parser here is strict and every caller
 // checks the result against hard invariants (member counts, totals, agreement with the last
 // abgeordnetenwatch snapshot) — a format change must stop the job, never publish wrong numbers.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { normalizeOrgName, sleep } from './common.mjs';
 
@@ -32,6 +35,23 @@ const USER_AGENT = 'politblick-bot (https://github.com/df2nnvctmz-crypto/Politbl
 
 /** GET with timeout and retry. Returns a Buffer (binary) or string. */
 export async function fetchBundestag(url, { binary = false, attempts = 4 } = {}) {
+  // Development aid only: with BT_CACHE_DIR set, responses are cached on disk so a parser fix
+  // can be re-run against ~700 pages without re-crawling them. Never set in the workflows.
+  const cacheDir = process.env.BT_CACHE_DIR;
+  const cachePath = cacheDir ? path.join(cacheDir, createHash('sha1').update(url).digest('hex')) : null;
+  if (cachePath && existsSync(cachePath)) {
+    const cached = readFileSync(cachePath);
+    return binary ? cached : cached.toString('utf8');
+  }
+  const body = await fetchBundestagUncached(url, { binary, attempts });
+  if (cachePath) {
+    mkdirSync(cacheDir, { recursive: true });
+    writeFileSync(cachePath, body);
+  }
+  return body;
+}
+
+async function fetchBundestagUncached(url, { binary, attempts }) {
   let lastError;
   for (let attempt = 0; attempt < attempts; attempt++) {
     try {
