@@ -423,11 +423,108 @@ function parseGermanAmount(s) {
   return Number.isFinite(n) ? n : null;
 }
 
+/** Parses nested <ul>/<li> markup into [{ text, children }] — `text` is the item's own text,
+ * without that of nested lists. Regex can't do this: a nested </ul> ends a lazy match early. */
+function parseListTree(html) {
+  const root = { text: '', children: [] };
+  const stack = [root];
+  let current = null; // the <li> whose own text we are collecting
+  const liStack = [];
+  for (const m of html.matchAll(/<(\/?)(ul|li)\b[^>]*>|<[^>]+>|([^<]+)/g)) {
+    const [, closing, tag, text] = m;
+    if (text !== undefined) {
+      if (current) current.text += ` ${decodeXml(text)}`;
+      continue;
+    }
+    if (tag === 'li' && !closing) {
+      const node = { text: '', children: [] };
+      stack[stack.length - 1].children.push(node);
+      liStack.push(node);
+      current = node;
+    } else if (tag === 'li' && closing) {
+      liStack.pop();
+      current = liStack[liStack.length - 1] ?? null;
+    } else if (tag === 'ul' && !closing) {
+      stack.push(current ?? stack[stack.length - 1]);
+    } else if (tag === 'ul' && closing) {
+      if (stack.length > 1) stack.pop();
+    }
+  }
+  const clean = (n) => ({ text: n.text.replace(/\s+/g, ' ').trim(), children: n.children.map(clean) });
+  return root.children.map(clean);
+}
+
+const AMOUNT_RE = /([\d.]+,\d{2})\s*EUR\b/;
+const LEVEL_RE = /\bStufe\s*(\d+)\b/i;
+
+function hasAmount(line) {
+  return AMOUNT_RE.test(line) || LEVEL_RE.test(line);
+}
+
+function trimPunct(s) {
+  return s.replace(/^[\s,;:–-]+|[\s,;:–-]+$/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/** "Org, City" → "Org": drops the trailing segment, and only when there is more than one. */
+function dropCity(line) {
+  const segs = trimPunct(line).split(/,\s*/);
+  return segs.length > 1 ? segs.slice(0, -1).join(', ') : segs[0];
+}
+
+/** "jährlich, 8.253,48 EUR, Brutto" / "2025: 1.360,93 EUR, Brutto" / "Symposium, 2026 „…“,
+ * 2.500,00 EUR, Brutto" / "Stufe 3" → [{ income, incomeLevel, interval, additionalInfo, rest }],
+ * one per amount: a line can carry several ("monatlich, 13.000,00 EUR, Gewinnausschüttung,
+ * zuzüglich 2025, 67.000,00 EUR, Gewinnausschüttung"). `rest` is the text before the amount,
+ * minus interval words, years and "zuzüglich". */
+function parseAmounts(line) {
+  const out = [];
+  const matches = [...line.matchAll(/([\d.]+,\d{2})\s*EUR\b/g)];
+  const describe = (before) => {
+    const word = /\b(monatlich|jährlich|einmalig)\b/i.exec(before)?.[1]?.toLowerCase();
+    const rest = trimPunct(
+      before
+        .replace(/\b(monatlich|jährlich|einmalig|zuzüglich)\b/gi, '')
+        .replace(/(^|[\s,;])\d{4}\s*:/g, '$1')
+        .replace(/(^|[,;]\s*)\d{4}(?=\s*(,|;|$))/g, '$1')
+        .replace(/,\s*\d{4}(?=\s)/g, ' ')
+        .replace(/,\s*,/g, ','),
+    );
+    return { interval: word === 'monatlich' ? 'monthly' : word === 'jährlich' ? 'annual' : null, rest };
+  };
+  if (matches.length === 0) {
+    const level = LEVEL_RE.exec(line);
+    if (level) out.push({ income: null, incomeLevel: level[1], additionalInfo: null, ...describe(line.replace(level[0], '')) });
+    return out;
+  }
+  let cursor = 0;
+  matches.forEach((m, k) => {
+    const before = line.slice(cursor, m.index);
+    let after = line.slice(m.index + m[0].length, k + 1 < matches.length ? matches[k + 1].index : line.length);
+    // What directly follows the amount ("Brutto", "Gewinn vor Steuern") describes it — up to a
+    // part that starts the next amount's own description.
+    const nextStart = after.search(/[,;]\s*(zuzüglich|monatlich|jährlich|einmalig|\d{4}\b)/i);
+    if (nextStart >= 0 && k + 1 < matches.length) after = after.slice(0, nextStart);
+    cursor = m.index + m[0].length + after.length;
+    out.push({ income: parseGermanAmount(m[1]), incomeLevel: null, additionalInfo: trimPunct(after) || null, ...describe(before) });
+  });
+  return out;
+}
+
+/** Lines that name an anonymised client or tenant rather than a paying organisation. */
+const ANONYMISED_PAYER = /^(Mandant(in)?|Mieter(in)?|Kunde|Kundin|Auftraggeber(in)?|Vertragspartner(in)?)\b/i;
+
 /**
  * The "Veröffentlichungspflichtige Angaben" section of one profile page →
  * [{ categoryLabel, organization, organizationFull, title, income, incomeLevel, interval,
- * additionalInfo }]. Returns null if the page has no such section at all (as opposed to an
- * empty one), so the caller can tell "no disclosures" from "page format changed".
+ * additionalInfo }], one entry per disclosed amount — the granularity abgeordnetenwatch uses,
+ * which the Datenstories count on ("71 tenancies"). Returns null if the page has no such
+ * section at all (as opposed to an empty one), so the caller can tell "nothing disclosed" from
+ * "page format changed".
+ *
+ * Two shapes occur. A function or employment is a flat list — organisation line, title line(s),
+ * optional amount line(s). A paid activity with several payers is one line naming the activity
+ * ("Vermietung von Immobilien, Berlin", "Rechtsanwalt, Tuttlingen") with a nested list of payer
+ * lines each followed by its amount line(s).
  */
 export function parseDisclosures(html) {
   const start = html.indexOf('Veröffentlichungspflichtige Angaben');
@@ -438,37 +535,87 @@ export function parseDisclosures(html) {
   if (bodyStart > end) return []; // section present, nothing disclosed
   const section = html.slice(bodyStart, end);
   const out = [];
-  const parts = section.split(/<h3\b[^>]*>/).slice(1);
-  for (const part of parts) {
-    const heading = stripTags(part.slice(0, part.indexOf('</h3>')));
-    const categoryLabel = categoryFor(heading);
-    for (const ul of part.matchAll(/<ul\b[^>]*class="[^"]*voa_list[^"]*"[^>]*>([\s\S]*?)<\/ul>/g)) {
-      const items = [...ul[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((li) => stripTags(li[1]));
+  const entry = (categoryLabel, organizationFull, organization, title, amountInfo) =>
+    out.push({
+      categoryLabel,
+      organization: organization || null,
+      organizationFull: organizationFull || null,
+      title: title || organization || '',
+      income: amountInfo?.income ?? null,
+      incomeLevel: amountInfo?.incomeLevel ?? null,
+      interval: amountInfo?.interval ?? null,
+      additionalInfo: amountInfo?.additionalInfo ?? null,
+    });
+
+  for (const part of section.split(/<h3\b[^>]*>/).slice(1)) {
+    const categoryLabel = categoryFor(stripTags(part.slice(0, part.indexOf('</h3>'))));
+    for (const ul of part.matchAll(/<ul\b[^>]*class="[^"]*voa_list[^"]*"[^>]*>/g)) {
+      // The tree parser needs the whole list including nested ones: take everything up to the
+      // next top-level list or heading.
+      const rest = part.slice(ul.index);
+      const next = rest.slice(1).search(/<ul\b[^>]*class="[^"]*voa_list|<h3\b/);
+      const items = parseListTree(next < 0 ? rest : rest.slice(0, next + 1));
       if (items.length === 0) continue;
-      const organizationFull = items[0].replace(/,\s*$/, '').trim();
-      // "Org, City" → "Org". Only the trailing segment is dropped, and only when there is one.
-      const segs = organizationFull.split(/,\s*/);
-      const organization = segs.length > 1 ? segs.slice(0, -1).join(', ') : organizationFull;
-      let text = items.slice(1).join(', ').replace(/\s+/g, ' ').trim();
-      let income = null;
-      let incomeLevel = null;
-      let interval = null;
-      let additionalInfo = null;
-      const amount = /(?:(einmalig|monatlich|jährlich),\s*)?(?:(\d{4}),\s*)?([\d.]+,\d{2})\s*EUR(?:,\s*(Brutto|Netto))?/i.exec(text);
-      if (amount) {
-        income = parseGermanAmount(amount[3]);
-        const word = amount[1]?.toLowerCase();
-        interval = word === 'monatlich' ? 'monthly' : word === 'jährlich' ? 'annual' : word === 'einmalig' ? 'once' : null;
-        if (amount[4]) additionalInfo = amount[4];
-        text = (text.slice(0, amount.index) + text.slice(amount.index + amount[0].length)).replace(/,\s*,/g, ',');
+
+      // Nested payer lists carry the amounts in the children. A nested list WITHOUT amounts is
+      // only a list of (anonymised) clients under a flat entry; abgeordnetenwatch ignores it too.
+      const nestedHead = items.find((it) => it.children.some((c) => hasAmount(c.text)));
+      if (nestedHead) {
+        const activity = dropCity(nestedHead.text);
+        // When the payer list hangs under a title line ("Engelhardmühle Attenhofen, Weißenhorn" /
+        // "Inhaber" / payers…), the first line is the member's own business.
+        const ownOrg = nestedHead === items[0] ? activity : dropCity(items[0].text);
+        let payer = null;
+        let payerUsed = false;
+        const flushUnpaid = () => {
+          if (payer && !payerUsed) {
+            const tiedToPayer = !ANONYMISED_PAYER.test(payer) && nestedHead === items[0];
+            entry(categoryLabel, payer, tiedToPayer ? dropCity(payer) : ownOrg, `${activity} - ${trimPunct(payer)}`, null);
+          }
+        };
+        for (const child of nestedHead.children) {
+          const line = child.text;
+          if (!line) continue;
+          if (!hasAmount(line)) {
+            flushUnpaid();
+            payer = line;
+            payerUsed = false;
+            continue;
+          }
+          for (const info of parseAmounts(line)) {
+            // Customers of the member's own business, and anonymised clients, are not the
+            // organisation the member is tied to — the business (or the activity) is.
+            if (!payer || ANONYMISED_PAYER.test(payer) || nestedHead !== items[0]) {
+              const who = payer ? trimPunct(payer) : '';
+              entry(categoryLabel, nestedHead.text, ownOrg, [activity, who, info.rest].filter(Boolean).join(' - '), info);
+            } else {
+              // A paying organisation: abgeordnetenwatch titles these "Activity - detail", or
+              // "Activity - payer" when the amount line has no detail of its own.
+              entry(categoryLabel, trimPunct(payer), dropCity(payer), `${activity} - ${info.rest || trimPunct(payer)}`, info);
+            }
+          }
+          payerUsed = true;
+        }
+        flushUnpaid();
+        continue;
       }
-      const level = /\bStufe\s*(\d+)\b/i.exec(text);
-      if (!amount && level) {
-        incomeLevel = level[1];
-        text = text.replace(level[0], '');
+
+      const lines = items.map((it) => it.text).filter(Boolean);
+      const organizationFull = trimPunct(lines[0]);
+      const organization = dropCity(lines[0]);
+      const titleLines = lines.slice(1).filter((l) => !hasAmount(l));
+      const amountLines = lines.slice(1).filter(hasAmount);
+      const amounts = amountLines.flatMap(parseAmounts);
+      // The title is its own line ("Mitglied des Verwaltungsrates") or, when the amount shares
+      // the line ("Steuerberater, monatlich, 13.000,00 EUR"), the text before the first amount.
+      let base = titleLines.map(trimPunct).join(', ');
+      if (!base && amounts[0]?.rest) {
+        base = amounts[0].rest;
+        amounts[0] = { ...amounts[0], rest: '' };
       }
-      const title = text.replace(/\s*,\s*$/, '').replace(/^\s*,\s*/, '').replace(/\s+/g, ' ').trim();
-      out.push({ categoryLabel, organization, organizationFull, title, income, incomeLevel, interval, additionalInfo });
+      base ||= organization;
+      if (amounts.length === 0) entry(categoryLabel, organizationFull, organization, base, null);
+      for (const info of amounts) entry(categoryLabel, organizationFull, organization, info.rest ? `${base}, ${info.rest}` : base, info);
     }
   }
   return out;

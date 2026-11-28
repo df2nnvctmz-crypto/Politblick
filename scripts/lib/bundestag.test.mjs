@@ -186,23 +186,70 @@ describe('parseDisclosures', () => {
   });
 });
 
-describe('mergeMemberDisclosures', () => {
-  const prev = [
-    { id: 10, title: 'Mitglied des Kreistages', organization: 'Landkreis Vorpommern-Greifswald', categoryLabel: 'Funktion in einer öffentlich-rechtlichen Körperschaft', income: 300, interval: 'monthly', topics: ['Kommunales'] },
-    { id: 11, title: 'Mitglied des Kreistages', organization: 'Landkreis Vorpommern-Greifswald', categoryLabel: 'Funktion in einer öffentlich-rechtlichen Körperschaft', income: null, interval: null, topics: [] },
-    { id: 12, title: 'Beirat', organization: 'Alte Firma GmbH', categoryLabel: 'Unternehmensfunktion', income: null, interval: null, topics: [] },
-  ];
-  const bt = (over) => ({ categoryLabel: 'Funktion in einer öffentlich-rechtlichen Körperschaft', organization: 'Landkreis Vorpommern-Greifswald', organizationFull: 'Landkreis Vorpommern-Greifswald, Greifswald', title: 'Mitglied des Kreistages', income: 300, incomeLevel: null, interval: 'monthly', additionalInfo: 'Brutto', ...over });
+describe('parseDisclosures: the other layouts', () => {
+  const wrap = (body) => `Veröffentlichungspflichtige Angaben <div class="m-biography__infos"><div>${body}</div><div class="m-biography__infoDisclaimer">`;
 
-  it('keeps the snapshot entries (ids, topics) for an unchanged disclosure and drops vanished ones', () => {
-    const r = mergeMemberDisclosures(1, prev, [bt({})]);
-    expect(r.entries.map((e) => e.id)).toEqual([10, 11]);
-    expect(r.added).toBe(0);
-    expect(r.dropped).toBe(1);
+  it('splits a nested payer list into one entry per amount, keeping anonymised clients in the title', () => {
+    const page = wrap(`<h3>Entgeltliche Tätigkeiten neben dem Mandat</h3>
+      <ul class="voa_list bt-liste"><li>Vermietung von Immobilien, Berlin <ul class="bt-liste">
+      <li>Mieter 1, Ludwigsfelde </li><li>jährlich, 8.253,48 EUR, Brutto </li>
+      <li>Mieter 2, Rüdersdorf </li><li>jährlich, 8.700,00 EUR, Brutto </li></ul></li></ul>`);
+    expect(parseDisclosures(page).map((e) => [e.organization, e.title, e.income, e.interval])).toEqual([
+      ['Vermietung von Immobilien', 'Vermietung von Immobilien - Mieter 1, Ludwigsfelde', 8253.48, 'annual'],
+      ['Vermietung von Immobilien', 'Vermietung von Immobilien - Mieter 2, Rüdersdorf', 8700, 'annual'],
+    ]);
   });
 
-  it('replaces the entries when the income changed, and adds new disclosures', () => {
-    const r = mergeMemberDisclosures(1, prev, [bt({ income: 450 }), bt({ categoryLabel: 'Unternehmensfunktion', organization: 'Neue AG', organizationFull: 'Neue AG, Köln', title: 'Aufsichtsrat', income: null, interval: null })]);
+  it('ties a lecture fee to the paying organisation, and customers to the member’s own business', () => {
+    const lectures = wrap(`<h3>Entgeltliche Tätigkeiten neben dem Mandat</h3>
+      <ul class="voa_list bt-liste"><li>Vortragstätigkeiten <ul class="bt-liste">
+      <li>Alexianer GmbH, Münster, </li><li>Symposium, 2026 „Fürchtet euch nicht“, 2.500,00 EUR, Brutto </li></ul></li></ul>`);
+    expect(parseDisclosures(lectures).map((e) => [e.organization, e.title, e.income])).toEqual([
+      ['Alexianer GmbH', 'Vortragstätigkeiten - Symposium „Fürchtet euch nicht“', 2500],
+    ]);
+    const business = wrap(`<h3>Entgeltliche Tätigkeiten neben dem Mandat</h3>
+      <ul class="voa_list bt-liste"><li>Engelhardmühle Attenhofen, Weißenhorn, </li><li>Inhaber <ul class="bt-liste">
+      <li>Alfred Pferisch GmbH &amp; Co. KG, Neu-Ulm </li><li>2025: 16.319,00 EUR, Brutto </li><li>2026: 35.839,00 EUR, Brutto </li></ul></li></ul>`);
+    expect(parseDisclosures(business).map((e) => [e.organization, e.title, e.income])).toEqual([
+      ['Engelhardmühle Attenhofen', 'Inhaber - Alfred Pferisch GmbH & Co. KG, Neu-Ulm', 16319],
+      ['Engelhardmühle Attenhofen', 'Inhaber - Alfred Pferisch GmbH & Co. KG, Neu-Ulm', 35839],
+    ]);
+  });
+
+  it('reads several amounts on one line and ignores an amount-free client list', () => {
+    const page = wrap(`<h3>Entgeltliche Tätigkeiten neben dem Mandat</h3>
+      <ul class="voa_list bt-liste"><li>Brodbeck &amp; Hiller PartG mbB, Nürtingen, </li>
+      <li>Steuerberater, monatlich, 13.000,00 EUR, Gewinnausschüttung, zuzüglich 2025, 67.000,00 EUR, Gewinnausschüttung
+      <ul class="bt-liste"><li>Mandant 1, Baugewerbe, 2025; 2026 </li><li>Mandant 2, Einzelhandel, 2025 </li></ul></li></ul>
+      <ul class="voa_list bt-liste"><li>Fassadentechnik Weiser e.K., Schleiz, </li>
+      <li>Angestellter, monatlich, 3.644,00 EUR, Brutto (bis 31.08.2025); monatlich, 1.809,00 EUR, Brutto (ab 01.09.2025) </li></ul>`);
+    expect(parseDisclosures(page).map((e) => [e.organization, e.title, e.income, e.interval, e.additionalInfo])).toEqual([
+      ['Brodbeck & Hiller PartG mbB', 'Steuerberater', 13000, 'monthly', 'Gewinnausschüttung'],
+      ['Brodbeck & Hiller PartG mbB', 'Steuerberater', 67000, null, 'Gewinnausschüttung'],
+      ['Fassadentechnik Weiser e.K.', 'Angestellter', 3644, 'monthly', 'Brutto (bis 31.08.2025)'],
+      ['Fassadentechnik Weiser e.K.', 'Angestellter', 1809, 'monthly', 'Brutto (ab 01.09.2025)'],
+    ]);
+  });
+});
+
+describe('mergeMemberDisclosures', () => {
+  const kreistag = { title: 'Mitglied des Kreistages', organization: 'Landkreis Vorpommern-Greifswald', categoryLabel: 'Funktion in einer öffentlich-rechtlichen Körperschaft' };
+  const prev = [
+    { id: 10, ...kreistag, income: 300, interval: 'monthly', topics: ['Kommunales'] },
+    { id: 11, ...kreistag, income: null, interval: null, topics: [] },
+    { id: 12, title: 'Beirat', organization: 'Alte Firma GmbH', categoryLabel: 'Unternehmensfunktion', income: null, interval: null, topics: [] },
+  ];
+  const bt = (over) => ({ categoryLabel: kreistag.categoryLabel, organization: kreistag.organization, organizationFull: `${kreistag.organization}, Greifswald`, title: kreistag.title, income: null, incomeLevel: null, interval: null, additionalInfo: null, ...over });
+
+  it('keeps the snapshot entries (ids, topics) for unchanged disclosures and drops vanished ones', () => {
+    const r = mergeMemberDisclosures(1, prev, [bt({ income: 300, interval: 'monthly' }), bt({})]);
+    expect(r.entries.map((e) => e.id)).toEqual([10, 11]);
+    expect(r.added).toBe(0);
+    expect(r.droppedEntries.map((e) => e.id)).toEqual([12]);
+  });
+
+  it('treats a changed amount as a new entry, and adds new disclosures', () => {
+    const r = mergeMemberDisclosures(1, prev, [bt({ income: 450, interval: 'monthly' }), bt({ categoryLabel: 'Unternehmensfunktion', organization: 'Neue AG', organizationFull: 'Neue AG, Köln', title: 'Aufsichtsrat' })]);
     expect(r.entries.map((e) => [e.organization, e.income])).toEqual([
       ['Landkreis Vorpommern-Greifswald', 450],
       ['Neue AG', null],
