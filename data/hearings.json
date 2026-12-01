@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T08:19:02.747Z",
+ "generatedAt": "2026-12-01T02:51:33.341Z",
  "fullCrawlAt": "2026-11-28T08:19:02.747Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -116,7 +116,18 @@
     "21/8867"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1233352/SV-Liste-055.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Deutscher Schaustellerbund e.V.",
+     "url": "https://www.bundestag.de/resource/blob/1239174/Deutscher-Schaustellerbund-e-V-.pdf",
+     "number": null
+    },
+    {
+     "label": "Söllner, Prof. Dr. Fritz - TU Ilmenau",
+     "url": "https://www.bundestag.de/resource/blob/1238950/Soellner-Prof-Dr-Fritz.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1232420",
