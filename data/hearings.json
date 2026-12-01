@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T02:51:33.341Z",
+ "generatedAt": "2026-12-01T22:58:40.078Z",
  "fullCrawlAt": "2026-11-28T08:19:02.747Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -91,7 +91,7 @@
    "drucksachen": [
     "21/7155"
    ],
-   "expertListUrl": null,
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1222700/Liste-der-Auskunftspersonen.pdf",
    "statements": []
   },
   {
@@ -104,7 +104,13 @@
     "21/2803"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238472/Sachverstaendigenliste.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "21(13)72a - Kerstin Neuhaus, Bundesverband Nordisches Modell, Referentin",
+     "url": "https://www.bundestag.de/resource/blob/1239466/21-13-72a.pdf",
+     "number": "21(13)72"
+    }
+   ]
   },
   {
    "id": "1233338",
@@ -13447,6 +13453,7 @@
   "1231864",
   "1238222",
   "1238256",
+  "1239438",
   "20250625"
  ]
 }
