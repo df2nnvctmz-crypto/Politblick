@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T22:58:40.078Z",
+ "generatedAt": "2026-12-02T21:51:07.259Z",
  "fullCrawlAt": "2026-11-28T08:19:02.747Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -45,7 +45,7 @@
    "committee": "Tourismus",
    "date": "2026-12-09",
    "drucksachen": [],
-   "expertListUrl": "https://www.bundestag.de/resource/blob/1233168/SV-Liste-angefragt.pdf",
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1239594/SV-Liste-angepasste-Zeit.pdf",
    "statements": []
   },
   {
@@ -109,6 +109,11 @@
      "label": "21(13)72a - Kerstin Neuhaus, Bundesverband Nordisches Modell, Referentin",
      "url": "https://www.bundestag.de/resource/blob/1239466/21-13-72a.pdf",
      "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72b - Barbara Richstein, WEISSER RING e. V., Bundesvorsitzende",
+     "url": "https://www.bundestag.de/resource/blob/1239596/21-13-72b.pdf",
+     "number": "21(13)72"
     }
    ]
   },
@@ -124,8 +129,18 @@
    "expertListUrl": "https://www.bundestag.de/resource/blob/1233352/SV-Liste-055.pdf",
    "statements": [
     {
+     "label": "Bundesvereinigung der kommunalen Spitzenverbände (noch nicht barrierefrei)",
+     "url": "https://www.bundestag.de/resource/blob/1239542/Bundesvereinigung-der-kommunalen-Spitzenverbaende.pdf",
+     "number": null
+    },
+    {
      "label": "Deutscher Schaustellerbund e.V.",
      "url": "https://www.bundestag.de/resource/blob/1239174/Deutscher-Schaustellerbund-e-V-.pdf",
+     "number": null
+    },
+    {
+     "label": "Gemeinsame Stellungnahme der sechs Spitzenverbände der gewerblichen Wirtschaft (noch nicht barrierefrei)",
+     "url": "https://www.bundestag.de/resource/blob/1239598/Gemeinsame-Stellungnahme-der-sechs-Spitzenverbaende.pdf",
      "number": null
     },
     {
