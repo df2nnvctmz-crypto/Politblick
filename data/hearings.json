@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T01:20:07.386Z",
+ "generatedAt": "2026-12-04T13:57:37.575Z",
  "fullCrawlAt": "2026-11-28T08:19:02.747Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -52,6 +52,16 @@
    "statements": []
   },
   {
+   "id": "1243292",
+   "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1243292-1243292",
+   "title": "Fachgespräch: Wettbewerbsfähigkeit der deutschen Automobilindustrie",
+   "committee": "Forschung, Technologie, Raumfahrt und Technikfolgenabschätzung",
+   "date": "2026-12-11",
+   "drucksachen": [],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1243294/Liste-der-Experten.pdf",
+   "statements": []
+  },
+  {
    "id": "1231414",
    "url": "https://www.bundestag.de/ausschuesse/a20_tourismus/anhoerungen/1231414-1231414",
    "title": "Anhörung „Denkmalschutz und Tourismus im Spannungsfeld“",
@@ -92,6 +102,22 @@
    "date": "2026-12-09",
    "drucksachen": [],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1232998/261209_sv_liste.pdf",
+   "statements": [
+    {
+     "label": "LandesSportBund Niedersachsen e. V.",
+     "url": "https://www.bundestag.de/resource/blob/1243258/261209_lsb_nds.pdf",
+     "number": null
+    }
+   ]
+  },
+  {
+   "id": "1238190",
+   "url": "https://www.bundestag.de/ausschuesse/a13_Bildung-Familie-Senioren-Frauen-und-Jugend/OeffentlicheSitzungen/1238190-1238190",
+   "title": "Fachgespräch „Mit dem Ganztag Bildung fördern und Familien stärken“",
+   "committee": "Bildung, Familie, Senioren, Frauen und Jugend",
+   "date": "2026-12-09",
+   "drucksachen": [],
+   "expertListUrl": null,
    "statements": []
   },
   {
@@ -104,6 +130,16 @@
     "21/7853"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238216/Anlage-2-Liste-Auskunftspersonen.pdf",
+   "statements": []
+  },
+  {
+   "id": "1243264",
+   "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1243264-1243264",
+   "title": "Fachgespräch: Resilienz des Wissenschaftssystems - teilöffentlich",
+   "committee": "Forschung, Technologie, Raumfahrt und Technikfolgenabschätzung",
+   "date": "2026-12-09",
+   "drucksachen": [],
+   "expertListUrl": null,
    "statements": []
   },
   {
@@ -125,6 +161,11 @@
     {
      "label": "Stellungnahme des Verkehrsverbundes Rhein-Neckar (VRN)",
      "url": "https://www.bundestag.de/resource/blob/1243166/Stellungnahme-Winnes.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme der Industrie- und Handelskammer (IHK) Rhein-Neckar",
+     "url": "https://www.bundestag.de/resource/blob/1243246/Stellungnahme-Klein.pdf",
      "number": null
     }
    ]
@@ -174,7 +215,7 @@
    "expertListUrl": "https://www.bundestag.de/resource/blob/1233352/SV-Liste-055.pdf",
    "statements": [
     {
-     "label": "Bundesvereinigung der kommunalen Spitzenverbände (noch nicht barrierefrei)",
+     "label": "Bundesvereinigung der kommunalen Spitzenverbände",
      "url": "https://www.bundestag.de/resource/blob/1239542/Bundesvereinigung-der-kommunalen-Spitzenverbaende.pdf",
      "number": null
     },
@@ -186,6 +227,11 @@
     {
      "label": "Deutscher Steuerberaterverband e.V.",
      "url": "https://www.bundestag.de/resource/blob/1243034/DStV.pdf",
+     "number": null
+    },
+    {
+     "label": "DSTG Deutsche Steuer-Gewerkschaft e. V.",
+     "url": "https://www.bundestag.de/resource/blob/1243232/DSTG.pdf",
      "number": null
     },
     {
@@ -13519,6 +13565,7 @@
   "1238222",
   "1238256",
   "1239438",
+  "1243248",
   "20250625"
  ]
 }
