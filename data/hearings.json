@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T21:51:07.259Z",
+ "generatedAt": "2026-12-04T01:20:07.386Z",
  "fullCrawlAt": "2026-11-28T08:19:02.747Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -26,6 +26,19 @@
    "statements": []
   },
   {
+   "id": "1238204",
+   "url": "https://www.bundestag.de/ausschuesse/gesundheit/anhoerungen/1238204-1238204",
+   "title": "Anhörung „ Versorgung geschlechtsinkongruenter Menschen “",
+   "committee": "Gesundheit",
+   "date": "2026-12-16",
+   "drucksachen": [
+    "21/7350",
+    "21/7061"
+   ],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1239602/Anlage-2-Liste-Auskunftspersonen.pdf",
+   "statements": []
+  },
+  {
    "id": "1232920",
    "url": "https://www.bundestag.de/ausschuesse/recht-verbraucherschutz/sitzungen/1232920-1232920",
    "title": "Anhörung zur Stärkung der genossenschaftlichen Rechtsform",
@@ -46,7 +59,18 @@
    "date": "2026-12-09",
    "drucksachen": [],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1239594/SV-Liste-angepasste-Zeit.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Stellungnahme Dr. Stefan Körner, Vorstand der Stiftung Fürst-Pückler-Museum Park und Schloss Branitz, Vorstand Schlösser und Gärten Deutschland e.V. und Sprecher der Konferenz Nationaler Kultureinrichtungen",
+     "url": "https://www.bundestag.de/resource/blob/1243114/Stellungnahme-Dr-Koerner.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Kerry Zander, Amtsleiterin, Amt für nachhaltige Stadtentwicklung, Projektmanagement und Welterbe, Hansestadt Wismar",
+     "url": "https://www.bundestag.de/resource/blob/1243112/Stellungnahme-Zander.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1232914",
@@ -92,12 +116,23 @@
     "21/7155"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1222700/Liste-der-Auskunftspersonen.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Stellungnahme von Christian Engelhardt, Landrat des Kreises Bergstraße",
+     "url": "https://www.bundestag.de/resource/blob/1222708/Stellungnahme-Engelhardt.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Verkehrsverbundes Rhein-Neckar (VRN)",
+     "url": "https://www.bundestag.de/resource/blob/1243166/Stellungnahme-Winnes.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1225568",
    "url": "https://www.bundestag.de/ausschuesse/a13_Bildung-Familie-Senioren-Frauen-und-Jugend/OeffentlicheSitzungen/1225568-1225568",
-   "title": "Öffentliche Anhörung zur Instanbul-Konvention",
+   "title": "Anhörung zur Instanbul-Konvention",
    "committee": "Bildung, Familie, Senioren, Frauen und Jugend",
    "date": "2026-12-07",
    "drucksachen": [
@@ -113,6 +148,16 @@
     {
      "label": "21(13)72b - Barbara Richstein, WEISSER RING e. V., Bundesvorsitzende",
      "url": "https://www.bundestag.de/resource/blob/1239596/21-13-72b.pdf",
+     "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72c - Nadine Weber, Zentrale Informationsstelle Autonomer Frauenhäuser (ZIF), Koordinatorin und Sprecherin",
+     "url": "https://www.bundestag.de/resource/blob/1243062/21-13-72c.pdf",
+     "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72d - Sylvia Haller Deutscher Frauenrat, Sonderbeauftragte für das Politikfeld Gewaltschutz",
+     "url": "https://www.bundestag.de/resource/blob/1243096/21-13-72d.pdf",
      "number": "21(13)72"
     }
    ]
@@ -139,7 +184,12 @@
      "number": null
     },
     {
-     "label": "Gemeinsame Stellungnahme der sechs Spitzenverbände der gewerblichen Wirtschaft (noch nicht barrierefrei)",
+     "label": "Deutscher Steuerberaterverband e.V.",
+     "url": "https://www.bundestag.de/resource/blob/1243034/DStV.pdf",
+     "number": null
+    },
+    {
+     "label": "Gemeinsame Stellungnahme der sechs Spitzenverbände der gewerblichen Wirtschaft",
      "url": "https://www.bundestag.de/resource/blob/1239598/Gemeinsame-Stellungnahme-der-sechs-Spitzenverbaende.pdf",
      "number": null
     },
