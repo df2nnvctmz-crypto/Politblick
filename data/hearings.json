@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T13:57:37.575Z",
+ "generatedAt": "2026-12-04T23:26:44.397Z",
  "fullCrawlAt": "2026-11-28T08:19:02.747Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -155,17 +155,27 @@
    "statements": [
     {
      "label": "Stellungnahme von Christian Engelhardt, Landrat des Kreises Bergstraße",
-     "url": "https://www.bundestag.de/resource/blob/1222708/Stellungnahme-Engelhardt.pdf",
+     "url": "https://www.bundestag.de/resource/blob/1222708/Stellungnahme-Engelhardt-HP.pdf",
      "number": null
     },
     {
      "label": "Stellungnahme des Verkehrsverbundes Rhein-Neckar (VRN)",
-     "url": "https://www.bundestag.de/resource/blob/1243166/Stellungnahme-Winnes.pdf",
+     "url": "https://www.bundestag.de/resource/blob/1243166/Stellungnahme-Winnes-VRN.pdf",
      "number": null
     },
     {
      "label": "Stellungnahme der Industrie- und Handelskammer (IHK) Rhein-Neckar",
-     "url": "https://www.bundestag.de/resource/blob/1243246/Stellungnahme-Klein.pdf",
+     "url": "https://www.bundestag.de/resource/blob/1243246/Stellungnahme-Klein-IHK.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Verkehrsclubs Deutschland e. V. (VCD)",
+     "url": "https://www.bundestag.de/resource/blob/1243320/Stellungnahme-Kaas-Elias-VCD.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme von Dr.-Ing. Gert Fregien",
+     "url": "https://www.bundestag.de/resource/blob/1243322/Stellungnahme-Fregien.pdf",
      "number": null
     }
    ]
