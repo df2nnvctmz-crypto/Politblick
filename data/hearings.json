@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-04T23:26:44.397Z",
- "fullCrawlAt": "2026-11-28T08:19:02.747Z",
+ "generatedAt": "2026-12-05T17:27:28.505Z",
+ "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
   {
@@ -230,6 +230,11 @@
      "number": null
     },
     {
+     "label": "DFKA (noch nicht barrierefrei)",
+     "url": "https://www.bundestag.de/resource/blob/1243328/DFKA.pdf",
+     "number": null
+    },
+    {
      "label": "Deutscher Schaustellerbund e.V.",
      "url": "https://www.bundestag.de/resource/blob/1239174/Deutscher-Schaustellerbund-e-V-.pdf",
      "number": null
@@ -247,6 +252,11 @@
     {
      "label": "Gemeinsame Stellungnahme der sechs Spitzenverbände der gewerblichen Wirtschaft",
      "url": "https://www.bundestag.de/resource/blob/1239598/Gemeinsame-Stellungnahme-der-sechs-Spitzenverbaende.pdf",
+     "number": null
+    },
+    {
+     "label": "Netzwerk Steuergerechtigkeit e.V.",
+     "url": "https://www.bundestag.de/resource/blob/1243330/Netzwerk-Steuergerechtigkeit.pdf",
      "number": null
     },
     {
@@ -2000,6 +2010,8 @@
     "21/4268",
     "21/4282",
     "21/6807",
+    "21/6915",
+    "21/6924",
     "21/7896"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1221612/SV-Liste.pdf",
