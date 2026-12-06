@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T17:27:28.505Z",
+ "generatedAt": "2026-12-06T13:50:00.307Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -176,6 +176,11 @@
     {
      "label": "Stellungnahme von Dr.-Ing. Gert Fregien",
      "url": "https://www.bundestag.de/resource/blob/1243322/Stellungnahme-Fregien.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme von Hanno Benz, Oberbürgermeister von Darmstadt",
+     "url": "https://www.bundestag.de/resource/blob/1243332/Stellungnahme-Benz-DA-.pdf",
      "number": null
     }
    ]
