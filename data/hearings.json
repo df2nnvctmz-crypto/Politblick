@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T13:50:00.307Z",
+ "generatedAt": "2026-12-08T02:26:52.037Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -68,7 +68,7 @@
    "committee": "Tourismus",
    "date": "2026-12-09",
    "drucksachen": [],
-   "expertListUrl": "https://www.bundestag.de/resource/blob/1239594/SV-Liste-angepasste-Zeit.pdf",
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1243616/SV-Liste-letzter-Stand.pdf",
    "statements": [
     {
      "label": "Stellungnahme Dr. Stefan Körner, Vorstand der Stiftung Fürst-Pückler-Museum Park und Schloss Branitz, Vorstand Schlösser und Gärten Deutschland e.V. und Sprecher der Konferenz Nationaler Kultureinrichtungen",
@@ -107,6 +107,11 @@
      "label": "LandesSportBund Niedersachsen e. V.",
      "url": "https://www.bundestag.de/resource/blob/1243258/261209_lsb_nds.pdf",
      "number": null
+    },
+    {
+     "label": "Deutscher Blinden- und Sehbehindertenverband e. V.",
+     "url": "https://www.bundestag.de/resource/blob/1243416/261209_dbsv.pdf",
+     "number": null
     }
    ]
   },
@@ -130,7 +135,28 @@
     "21/7853"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238216/Anlage-2-Liste-Auskunftspersonen.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Bundespsychotherapeutenkammer (BPtK)",
+     "url": "https://www.bundestag.de/resource/blob/1243576/21-14-00134-1-BPtK-Psch-Versorg-nicht-barrierefrei.pdf",
+     "number": null
+    },
+    {
+     "label": "Deutsche Krankenhausgesellschaft (DKG)",
+     "url": "https://www.bundestag.de/resource/blob/1243578/21-14-00134-2-DKG-Psch-Versorg-nicht-barrierefrei.pdf",
+     "number": null
+    },
+    {
+     "label": "Aktion Psychisch Kranke (APK)",
+     "url": "https://www.bundestag.de/resource/blob/1243580/21-14-00134-3-APK-Psch-Versorg.pdf",
+     "number": null
+    },
+    {
+     "label": "Bundesdirektorenkonferenz (BDK)",
+     "url": "https://www.bundestag.de/resource/blob/1243582/21-14-00134-4-BDK-Psch-Versorg-nicht-barrierefrei.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1243264",
@@ -139,8 +165,14 @@
    "committee": "Forschung, Technologie, Raumfahrt und Technikfolgenabschätzung",
    "date": "2026-12-09",
    "drucksachen": [],
-   "expertListUrl": null,
-   "statements": []
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1243584/Liste-der-Expertinnen-und-Experten.pdf",
+   "statements": [
+    {
+     "label": "Stellungnahme des Sachverständigen Wolfgang Wick, Vorsitzender des Wissenschaftsrates",
+     "url": "https://www.bundestag.de/resource/blob/1243586/21-18-115.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1222698",
@@ -188,7 +220,7 @@
   {
    "id": "1225568",
    "url": "https://www.bundestag.de/ausschuesse/a13_Bildung-Familie-Senioren-Frauen-und-Jugend/OeffentlicheSitzungen/1225568-1225568",
-   "title": "Anhörung zur Instanbul-Konvention",
+   "title": "Nachholbedarf bei der Bekämpfung von Gewalt gegen Frauen",
    "committee": "Bildung, Familie, Senioren, Frauen und Jugend",
    "date": "2026-12-07",
    "drucksachen": [
@@ -214,6 +246,11 @@
     {
      "label": "21(13)72d - Sylvia Haller Deutscher Frauenrat, Sonderbeauftragte für das Politikfeld Gewaltschutz",
      "url": "https://www.bundestag.de/resource/blob/1243096/21-13-72d.pdf",
+     "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72e - Max Lindner, Bundesarbeitsgemeinschaft Täterarbeit Häusliche Gewalt e. V., Vorstandsvorsitzender",
+     "url": "https://www.bundestag.de/resource/blob/1243384/21-13-72e.pdf",
      "number": "21(13)72"
     }
    ]
