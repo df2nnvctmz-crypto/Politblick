@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T02:26:52.037Z",
+ "generatedAt": "2026-12-08T15:47:21.273Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -92,7 +92,38 @@
     "21/8414"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238408/SV-Liste.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "21(6)146a - Stellungnahme Dr. Philipp K. Wagner",
+     "url": "https://www.bundestag.de/resource/blob/1243642/21-6-146a-Dr-Wagner.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146b - Stellungnahme Prof. Dr. Thomas Pfeiffer",
+     "url": "https://www.bundestag.de/resource/blob/1243644/21-6-146b-Prof-Dr-Pfeiffer.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146c - Stellungnahme Mechthild Röling",
+     "url": "https://www.bundestag.de/resource/blob/1243646/21-6-146c-Roeling.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146d - Stellungnahme Prof. Dr. Jörg Risse",
+     "url": "https://www.bundestag.de/resource/blob/1243648/21-6-146d-Prof-Dr-Risse.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146e - Stellungnahme Dr. Frank Spohnheimer",
+     "url": "https://www.bundestag.de/resource/blob/1243650/21-6-146e-Dr-Spohnheimer.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146f - Stellungnahme Dr. Reinmar Wolff",
+     "url": "https://www.bundestag.de/resource/blob/1243690/21-6-146f-Dr-Wolff.pdf",
+     "number": "21(6)146"
+    }
+   ]
   },
   {
    "id": "1232918",
