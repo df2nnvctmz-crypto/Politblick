@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-28T08:19:02.747Z",
- "fullCrawlAt": "2026-11-28T08:19:02.747Z",
+ "generatedAt": "2026-12-09T02:00:35.095Z",
+ "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
   {
@@ -26,6 +26,19 @@
    "statements": []
   },
   {
+   "id": "1238204",
+   "url": "https://www.bundestag.de/ausschuesse/gesundheit/anhoerungen/1238204-1238204",
+   "title": "Anhörung „ Versorgung geschlechtsinkongruenter Menschen “",
+   "committee": "Gesundheit",
+   "date": "2026-12-16",
+   "drucksachen": [
+    "21/7350",
+    "21/7061"
+   ],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1239602/Anlage-2-Liste-Auskunftspersonen.pdf",
+   "statements": []
+  },
+  {
    "id": "1232920",
    "url": "https://www.bundestag.de/ausschuesse/recht-verbraucherschutz/sitzungen/1232920-1232920",
    "title": "Anhörung zur Stärkung der genossenschaftlichen Rechtsform",
@@ -39,14 +52,35 @@
    "statements": []
   },
   {
+   "id": "1243292",
+   "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1243292-1243292",
+   "title": "Fachgespräch: Wettbewerbsfähigkeit der deutschen Automobilindustrie",
+   "committee": "Forschung, Technologie, Raumfahrt und Technikfolgenabschätzung",
+   "date": "2026-12-11",
+   "drucksachen": [],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1243294/Liste-der-Experten.pdf",
+   "statements": []
+  },
+  {
    "id": "1231414",
    "url": "https://www.bundestag.de/ausschuesse/a20_tourismus/anhoerungen/1231414-1231414",
    "title": "Anhörung „Denkmalschutz und Tourismus im Spannungsfeld“",
    "committee": "Tourismus",
    "date": "2026-12-09",
    "drucksachen": [],
-   "expertListUrl": "https://www.bundestag.de/resource/blob/1233168/SV-Liste-angefragt.pdf",
-   "statements": []
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1243616/SV-Liste-letzter-Stand.pdf",
+   "statements": [
+    {
+     "label": "Stellungnahme Dr. Stefan Körner, Vorstand der Stiftung Fürst-Pückler-Museum Park und Schloss Branitz, Vorstand Schlösser und Gärten Deutschland e.V. und Sprecher der Konferenz Nationaler Kultureinrichtungen",
+     "url": "https://www.bundestag.de/resource/blob/1243114/Stellungnahme-Dr-Koerner.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Kerry Zander, Amtsleiterin, Amt für nachhaltige Stadtentwicklung, Projektmanagement und Welterbe, Hansestadt Wismar",
+     "url": "https://www.bundestag.de/resource/blob/1243112/Stellungnahme-Zander.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1232914",
@@ -58,7 +92,43 @@
     "21/8414"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238408/SV-Liste.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "21(6)146a - Stellungnahme Dr. Philipp K. Wagner",
+     "url": "https://www.bundestag.de/resource/blob/1243642/21-6-146a-Dr-Wagner.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146b - Stellungnahme Prof. Dr. Thomas Pfeiffer",
+     "url": "https://www.bundestag.de/resource/blob/1243644/21-6-146b-Prof-Dr-Pfeiffer.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146c - Stellungnahme Mechthild Röling",
+     "url": "https://www.bundestag.de/resource/blob/1243646/21-6-146c-Roeling.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146d - Stellungnahme Prof. Dr. Jörg Risse",
+     "url": "https://www.bundestag.de/resource/blob/1243648/21-6-146d-Prof-Dr-Risse.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146e - Stellungnahme Dr. Frank Spohnheimer",
+     "url": "https://www.bundestag.de/resource/blob/1243650/21-6-146e-Dr-Spohnheimer.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146f - Stellungnahme Dr. Reinmar Wolff",
+     "url": "https://www.bundestag.de/resource/blob/1243690/21-6-146f-Dr-Wolff.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146g - Stellungnahme Dr. Alice Broichmann",
+     "url": "https://www.bundestag.de/resource/blob/1244066/21-6-146g-Dr-Broichmann.pdf",
+     "number": "21(6)146"
+    }
+   ]
   },
   {
    "id": "1232918",
@@ -68,6 +138,27 @@
    "date": "2026-12-09",
    "drucksachen": [],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1232998/261209_sv_liste.pdf",
+   "statements": [
+    {
+     "label": "LandesSportBund Niedersachsen e. V.",
+     "url": "https://www.bundestag.de/resource/blob/1243258/261209_lsb_nds.pdf",
+     "number": null
+    },
+    {
+     "label": "Deutscher Blinden- und Sehbehindertenverband e. V.",
+     "url": "https://www.bundestag.de/resource/blob/1243416/261209_dbsv.pdf",
+     "number": null
+    }
+   ]
+  },
+  {
+   "id": "1238190",
+   "url": "https://www.bundestag.de/ausschuesse/a13_Bildung-Familie-Senioren-Frauen-und-Jugend/OeffentlicheSitzungen/1238190-1238190",
+   "title": "Fachgespräch „Mit dem Ganztag Bildung fördern und Familien stärken“",
+   "committee": "Bildung, Familie, Senioren, Frauen und Jugend",
+   "date": "2026-12-09",
+   "drucksachen": [],
+   "expertListUrl": null,
    "statements": []
   },
   {
@@ -80,7 +171,44 @@
     "21/7853"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238216/Anlage-2-Liste-Auskunftspersonen.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Bundespsychotherapeutenkammer (BPtK)",
+     "url": "https://www.bundestag.de/resource/blob/1243576/21-14-00134-1-BPtK-Psch-Versorg-nicht-barrierefrei.pdf",
+     "number": null
+    },
+    {
+     "label": "Deutsche Krankenhausgesellschaft (DKG)",
+     "url": "https://www.bundestag.de/resource/blob/1243578/21-14-00134-2-DKG-Psch-Versorg-nicht-barrierefrei.pdf",
+     "number": null
+    },
+    {
+     "label": "Aktion Psychisch Kranke (APK)",
+     "url": "https://www.bundestag.de/resource/blob/1243580/21-14-00134-3-APK-Psch-Versorg.pdf",
+     "number": null
+    },
+    {
+     "label": "Bundesdirektorenkonferenz (BDK)",
+     "url": "https://www.bundestag.de/resource/blob/1243582/21-14-00134-4-BDK-Psch-Versorg-nicht-barrierefrei.pdf",
+     "number": null
+    }
+   ]
+  },
+  {
+   "id": "1243264",
+   "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1243264-1243264",
+   "title": "Fachgespräch: Resilienz des Wissenschaftssystems - teilöffentlich",
+   "committee": "Forschung, Technologie, Raumfahrt und Technikfolgenabschätzung",
+   "date": "2026-12-09",
+   "drucksachen": [],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1243584/Liste-der-Expertinnen-und-Experten.pdf",
+   "statements": [
+    {
+     "label": "Stellungnahme des Sachverständigen Wolfgang Wick, Vorsitzender des Wissenschaftsrates",
+     "url": "https://www.bundestag.de/resource/blob/1243586/21-18-115.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1222698",
@@ -91,20 +219,77 @@
    "drucksachen": [
     "21/7155"
    ],
-   "expertListUrl": null,
-   "statements": []
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1222700/Liste-der-Auskunftspersonen.pdf",
+   "statements": [
+    {
+     "label": "Stellungnahme von Christian Engelhardt, Landrat des Kreises Bergstraße",
+     "url": "https://www.bundestag.de/resource/blob/1222708/Stellungnahme-Engelhardt-HP.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Verkehrsverbundes Rhein-Neckar (VRN)",
+     "url": "https://www.bundestag.de/resource/blob/1243166/Stellungnahme-Winnes-VRN.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme der Industrie- und Handelskammer (IHK) Rhein-Neckar",
+     "url": "https://www.bundestag.de/resource/blob/1243246/Stellungnahme-Klein-IHK.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Verkehrsclubs Deutschland e. V. (VCD)",
+     "url": "https://www.bundestag.de/resource/blob/1243320/Stellungnahme-Kaas-Elias-VCD.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme von Dr.-Ing. Gert Fregien",
+     "url": "https://www.bundestag.de/resource/blob/1243322/Stellungnahme-Fregien.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme von Hanno Benz, Oberbürgermeister von Darmstadt",
+     "url": "https://www.bundestag.de/resource/blob/1243332/Stellungnahme-Benz-DA-.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1225568",
    "url": "https://www.bundestag.de/ausschuesse/a13_Bildung-Familie-Senioren-Frauen-und-Jugend/OeffentlicheSitzungen/1225568-1225568",
-   "title": "Öffentliche Anhörung zur Instanbul-Konvention",
+   "title": "Nachholbedarf bei der Bekämpfung von Gewalt gegen Frauen",
    "committee": "Bildung, Familie, Senioren, Frauen und Jugend",
    "date": "2026-12-07",
    "drucksachen": [
     "21/2803"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238472/Sachverstaendigenliste.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "21(13)72a - Kerstin Neuhaus, Bundesverband Nordisches Modell, Referentin",
+     "url": "https://www.bundestag.de/resource/blob/1239466/21-13-72a.pdf",
+     "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72b - Barbara Richstein, WEISSER RING e. V., Bundesvorsitzende",
+     "url": "https://www.bundestag.de/resource/blob/1239596/21-13-72b.pdf",
+     "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72c - Nadine Weber, Zentrale Informationsstelle Autonomer Frauenhäuser (ZIF), Koordinatorin und Sprecherin",
+     "url": "https://www.bundestag.de/resource/blob/1243062/21-13-72c.pdf",
+     "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72d - Sylvia Haller Deutscher Frauenrat, Sonderbeauftragte für das Politikfeld Gewaltschutz",
+     "url": "https://www.bundestag.de/resource/blob/1243096/21-13-72d.pdf",
+     "number": "21(13)72"
+    },
+    {
+     "label": "21(13)72e - Max Lindner, Bundesarbeitsgemeinschaft Täterarbeit Häusliche Gewalt e. V., Vorstandsvorsitzender",
+     "url": "https://www.bundestag.de/resource/blob/1243384/21-13-72e.pdf",
+     "number": "21(13)72"
+    }
+   ]
   },
   {
    "id": "1233338",
@@ -116,7 +301,48 @@
     "21/8867"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1233352/SV-Liste-055.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Bundesvereinigung der kommunalen Spitzenverbände",
+     "url": "https://www.bundestag.de/resource/blob/1239542/Bundesvereinigung-der-kommunalen-Spitzenverbaende.pdf",
+     "number": null
+    },
+    {
+     "label": "DFKA (noch nicht barrierefrei)",
+     "url": "https://www.bundestag.de/resource/blob/1243328/DFKA.pdf",
+     "number": null
+    },
+    {
+     "label": "Deutscher Schaustellerbund e.V.",
+     "url": "https://www.bundestag.de/resource/blob/1239174/Deutscher-Schaustellerbund-e-V-.pdf",
+     "number": null
+    },
+    {
+     "label": "Deutscher Steuerberaterverband e.V.",
+     "url": "https://www.bundestag.de/resource/blob/1243034/DStV.pdf",
+     "number": null
+    },
+    {
+     "label": "DSTG Deutsche Steuer-Gewerkschaft e. V.",
+     "url": "https://www.bundestag.de/resource/blob/1243232/DSTG.pdf",
+     "number": null
+    },
+    {
+     "label": "Gemeinsame Stellungnahme der sechs Spitzenverbände der gewerblichen Wirtschaft",
+     "url": "https://www.bundestag.de/resource/blob/1239598/Gemeinsame-Stellungnahme-der-sechs-Spitzenverbaende.pdf",
+     "number": null
+    },
+    {
+     "label": "Netzwerk Steuergerechtigkeit e.V.",
+     "url": "https://www.bundestag.de/resource/blob/1243330/Netzwerk-Steuergerechtigkeit.pdf",
+     "number": null
+    },
+    {
+     "label": "Söllner, Prof. Dr. Fritz - TU Ilmenau",
+     "url": "https://www.bundestag.de/resource/blob/1238950/Soellner-Prof-Dr-Fritz.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1232420",
@@ -1862,6 +2088,8 @@
     "21/4268",
     "21/4282",
     "21/6807",
+    "21/6915",
+    "21/6924",
     "21/7896"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1221612/SV-Liste.pdf",
@@ -13436,6 +13664,8 @@
   "1231864",
   "1238222",
   "1238256",
+  "1239438",
+  "1243248",
   "20250625"
  ]
 }
