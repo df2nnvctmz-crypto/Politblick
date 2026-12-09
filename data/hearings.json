@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T15:47:21.273Z",
+ "generatedAt": "2026-12-09T02:00:35.095Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -121,6 +121,11 @@
     {
      "label": "21(6)146f - Stellungnahme Dr. Reinmar Wolff",
      "url": "https://www.bundestag.de/resource/blob/1243690/21-6-146f-Dr-Wolff.pdf",
+     "number": "21(6)146"
+    },
+    {
+     "label": "21(6)146g - Stellungnahme Dr. Alice Broichmann",
+     "url": "https://www.bundestag.de/resource/blob/1244066/21-6-146g-Dr-Broichmann.pdf",
      "number": "21(6)146"
     }
    ]
