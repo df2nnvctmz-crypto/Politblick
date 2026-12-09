@@ -110,10 +110,13 @@ check(
   `index weeks do not match the sitting weeks newest-first`,
 );
 
-const latestDonationDate = donations.reduce((max, d) => {
-  const when = donationDate(d);
-  return when && (max === null || when > max) ? when : max;
-}, null);
+// A sitting week without a newly published large donation is normal: none appeared between
+// 28 Oct and 2 Dec 2026, which left two weeks empty. Donations in the wrong week are caught by
+// the exact recount above, so what is left to guard against is a donations scraper that stopped
+// delivering — which looks like a long run of empty weeks. The term's first week (nothing to
+// carry over) and the newest one (publication lags by days to weeks) don't count.
+const MAX_EMPTY_DONATION_WEEKS = 4;
+let emptyRun = 0;
 
 for (let i = 0; i < weekKeys.length; i++) {
   const weekKey = weekKeys[i];
@@ -210,16 +213,8 @@ for (let i = 0; i < weekKeys.length; i++) {
   if (issue.donations.largest) check(issue.donations.largest.amountEuro === Math.max(...bucket.map((d) => d.amountEuro)), `${w} largest donation != real max`);
   else check(bucket.length === 0, `${w} no largest but ${bucket.length} donations`);
 
-  // The newest week is exempt too: large donations are published with a lag of days to weeks, so
-  // a week that is still running (or just ended) is routinely empty. The recount above still
-  // checks its count and sum exactly.
-  const isNewestWeek = i === weekKeys.length - 1;
-  // So is every week that starts after the newest published donation: there is nothing to
-  // partition yet. Real case: the Bundestag published no large donation between 28 Oct and
-  // 28 Nov 2026, so the 9 Nov week was empty once the 23 Nov week existed. A donation-less week
-  // in the middle of the feed is still flagged, which is the partitioning bug this guards against.
-  const afterNewestDonation = latestDonationDate !== null && weekKey > latestDonationDate;
-  if (i > 0 && !isNewestWeek && !afterNewestDonation) check(issue.donations.count > 0,`${w} no donations, but only the term's first sitting week may be donation-less`);
+  if (i > 0 && i < weekKeys.length - 1) emptyRun = issue.donations.count === 0 ? emptyRun + 1 : 0;
+  check(emptyRun < MAX_EMPTY_DONATION_WEEKS, `${w} is the ${emptyRun}th sitting week in a row without a published donation — is the donations scraper still working?`);
 }
 
 console.log(`${weekKeys.length} weeks cross-checked against an independent recount of ${polls.length} polls and ${donations.length} donations`);

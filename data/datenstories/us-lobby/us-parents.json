@@ -48,7 +48,8 @@
    "parentIncorporation": "USA (Sitz laut Register)",
    "evidenceType": "Lobbyregister-Adresse",
    "evidenceUrl": "https://www.lobbyregister.bundestag.de/suche/R004581/71575",
-   "evidenceQuote": "Adresse im Lobbyregister: Charlotte, NC, USA"
+   "evidenceQuote": "Adresse im Lobbyregister: Charlotte, NC, USA",
+   "registerCountryNote": "Eintrag R004581/89645 (Dez. 2026) nennt Ort \"Charlotte, NC\", aber Land \"DE\" — offensichtlicher Eingabefehler; Honeywell International Inc. hat ihren Sitz in Charlotte, North Carolina (USA)."
   },
   {
    "id": "R006753",
@@ -373,18 +374,6 @@
    "evidenceType": "Lobbyregister-Adresse",
    "evidenceUrl": "https://www.lobbyregister.bundestag.de/suche/R007757/79478",
    "evidenceQuote": "Adresse im Lobbyregister: Washington, USA"
-  },
-  {
-   "id": "R007795",
-   "name": "CONTROL AI US INC",
-   "zone": "seat",
-   "sector": "Stiftung / NGO",
-   "parent": "CONTROL AI US INC",
-   "parentShort": "CONTROL AI US",
-   "parentIncorporation": "USA (Sitz laut Register)",
-   "evidenceType": "Lobbyregister-Adresse",
-   "evidenceUrl": "https://www.lobbyregister.bundestag.de/suche/R007795/73774",
-   "evidenceQuote": "Adresse im Lobbyregister: WASHINGTON, DC 20002-6274, USA"
   },
   {
    "id": "R007925",
@@ -2387,6 +2376,11 @@
    "id": "R008164",
    "name": "Mistral",
    "reason": "Mutterkonzern nicht US"
+  },
+  {
+   "id": "R007795",
+   "name": "CONTROL AI US INC",
+   "reason": "Eintrag im Lobbyregister inaktiv (abgemeldet, Stand 09.12.2026)"
   }
  ]
 }

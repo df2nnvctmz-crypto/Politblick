@@ -76,7 +76,10 @@ async function verifyUsLobby() {
       continue;
     }
     // "Sitz in den USA" is what makes an entry visible as American; a subsidiary must not have it.
-    if (r.zone === 'seat' && o.country !== 'US') fail(`[us-lobby] ${r.id} is curated as US seat but the register now says country ${o.country}`);
+    // registerCountryNote records a known input error in the register (a US city filed with
+    // country DE). It only excuses the mismatch while the mismatch exists, so it can't go stale.
+    if (r.zone === 'seat' && o.country !== 'US' && !r.registerCountryNote) fail(`[us-lobby] ${r.id} is curated as US seat but the register now says country ${o.country}`);
+    if (r.registerCountryNote && o.country === 'US') fail(`[us-lobby] ${r.id}: the register gives a US address again — remove its registerCountryNote`);
     if (r.zone === 'subsidiary' && o.country === 'US') fail(`[us-lobby] ${r.id} is curated as German subsidiary but the register now gives a US address`);
     recount[r.zone].n++;
     recount[r.zone].sum += midpoint(o);
