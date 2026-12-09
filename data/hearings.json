@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T02:00:35.095Z",
+ "generatedAt": "2026-12-09T18:12:26.219Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -154,7 +154,7 @@
   {
    "id": "1238190",
    "url": "https://www.bundestag.de/ausschuesse/a13_Bildung-Familie-Senioren-Frauen-und-Jugend/OeffentlicheSitzungen/1238190-1238190",
-   "title": "Fachgespräch „Mit dem Ganztag Bildung fördern und Familien stärken“",
+   "title": "Erste Befunde aus dem Bericht zum Ganztagsausbau diskutiert",
    "committee": "Bildung, Familie, Senioren, Frauen und Jugend",
    "date": "2026-12-09",
    "drucksachen": [],
@@ -188,8 +188,8 @@
      "number": null
     },
     {
-     "label": "Bundesdirektorenkonferenz (BDK)",
-     "url": "https://www.bundestag.de/resource/blob/1243582/21-14-00134-4-BDK-Psch-Versorg-nicht-barrierefrei.pdf",
+     "label": "Bundesdirektorenkonferenz",
+     "url": "https://www.bundestag.de/resource/blob/1244104/21-14-00134-4-BDK-Psch-Versorg.pdf",
      "number": null
     }
    ]
@@ -197,7 +197,7 @@
   {
    "id": "1243264",
    "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1243264-1243264",
-   "title": "Fachgespräch: Resilienz des Wissenschaftssystems - teilöffentlich",
+   "title": "Fachgespräch: Wissenschaftsresilienz unter dem Eindruck der Sachsen-Anhalt-Wahl",
    "committee": "Forschung, Technologie, Raumfahrt und Technikfolgenabschätzung",
    "date": "2026-12-09",
    "drucksachen": [],
