@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T18:12:26.219Z",
+ "generatedAt": "2026-12-10T08:58:56.975Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -12,6 +12,16 @@
    "drucksachen": [
     "21/7165"
    ],
+   "expertListUrl": null,
+   "statements": []
+  },
+  {
+   "id": "1244412",
+   "url": "https://www.bundestag.de/ausschuesse/recht-verbraucherschutz/sitzungen/1244412-1244412",
+   "title": "Anhörung zum Schutz vor digitaler Gewalt",
+   "committee": "Recht und Verbraucherschutz",
+   "date": "2027-01-25",
+   "drucksachen": [],
    "expertListUrl": null,
    "statements": []
   },
@@ -36,6 +46,16 @@
     "21/7061"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1239602/Anlage-2-Liste-Auskunftspersonen.pdf",
+   "statements": []
+  },
+  {
+   "id": "1244414",
+   "url": "https://www.bundestag.de/ausschuesse/a13_Bildung-Familie-Senioren-Frauen-und-Jugend/OeffentlicheSitzungen/1244414-1244414",
+   "title": "Fachgespräch „Weiterentwicklung der Einsamkeitsstrategie“",
+   "committee": "Bildung, Familie, Senioren, Frauen und Jugend",
+   "date": "2026-12-16",
+   "drucksachen": [],
+   "expertListUrl": null,
    "statements": []
   },
   {
