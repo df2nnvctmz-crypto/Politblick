@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T08:58:56.975Z",
+ "generatedAt": "2026-12-11T06:03:31.647Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -21,7 +21,21 @@
    "title": "Anhörung zum Schutz vor digitaler Gewalt",
    "committee": "Recht und Verbraucherschutz",
    "date": "2027-01-25",
-   "drucksachen": [],
+   "drucksachen": [
+    "21/9650"
+   ],
+   "expertListUrl": null,
+   "statements": []
+  },
+  {
+   "id": "1244548",
+   "url": "https://www.bundestag.de/ausschuesse/recht-verbraucherschutz/sitzungen/1244548-1244548",
+   "title": "Anhörung zur Stärkung des strafrechtlichen Schutzes des Gemeinwesens",
+   "committee": "Recht und Verbraucherschutz",
+   "date": "2027-01-13",
+   "drucksachen": [
+    "21/9647"
+   ],
    "expertListUrl": null,
    "statements": []
   },
@@ -69,7 +83,13 @@
     "21/8539"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1238412/SV-Liste.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "21(6)148a - Stellungnahme Jan Holthaus",
+     "url": "https://www.bundestag.de/resource/blob/1244560/21-6-148a-Holthaus.pdf",
+     "number": "21(6)148"
+    }
+   ]
   },
   {
    "id": "1243292",
@@ -300,7 +320,7 @@
      "number": "21(13)72"
     },
     {
-     "label": "21(13)72d - Sylvia Haller Deutscher Frauenrat, Sonderbeauftragte für das Politikfeld Gewaltschutz",
+     "label": "21(13)72d - Sylvia Haller, Deutscher Frauenrat, Sonderbeauftragte für das Politikfeld Gewaltschutz",
      "url": "https://www.bundestag.de/resource/blob/1243096/21-13-72d.pdf",
      "number": "21(13)72"
     },
