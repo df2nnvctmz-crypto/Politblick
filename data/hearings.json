@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-12T01:45:45.105Z",
- "fullCrawlAt": "2026-12-05T17:27:28.505Z",
+ "generatedAt": "2026-12-12T20:01:41.411Z",
+ "fullCrawlAt": "2026-12-12T20:01:41.411Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
   {
@@ -240,6 +240,47 @@
     {
      "label": "Bundesdirektorenkonferenz",
      "url": "https://www.bundestag.de/resource/blob/1244104/21-14-00134-4-BDK-Psch-Versorg.pdf",
+     "number": null
+    }
+   ]
+  },
+  {
+   "id": "1238222",
+   "url": "https://www.bundestag.de/ausschuesse/a22_kultur/oeffentliche_sitzungen/1238222-1238222",
+   "title": "32. Sitzung – Aufarbeitung des Kolonialismus und seiner Folgen; EU",
+   "committee": "Kultur und Medien",
+   "date": "2026-12-09",
+   "drucksachen": [],
+   "expertListUrl": null,
+   "statements": [
+    {
+     "label": "Stellungnahme Prof. Dr. Wiebke Ahrndt, Übersee-Museum-Bremen",
+     "url": "https://www.bundestag.de/resource/blob/1243542/Stellungnahme-Prof-Dr-Wiebke-Ahrndt.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Dr. Manuela Bauche, Freie Universität Berlin",
+     "url": "https://www.bundestag.de/resource/blob/1243548/Stellungnahme-Dr-Manuela-Bauche.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Miriam Siré Camara, PLURIVERSA: Kolonialismus erinnern",
+     "url": "https://www.bundestag.de/resource/blob/1243552/Stellungnahme-Miriam-Siré-Camara.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Prof. Bruce Gilley, PhD, Portland State University (englische Fassung)",
+     "url": "https://www.bundestag.de/resource/blob/1243554/Stellungnahme-Prof-Bruce-Gilley-PhD-englische-Fassung-.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Prof. Bruce Gilley, PhD, Portland State University (deutsche Fassung)",
+     "url": "https://www.bundestag.de/resource/blob/1243556/Stellungnahme-Prof-Bruce-Gilley-PhD-deutsche-Fassung-.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Prof. Dr. Jürgen Zimmerer, Universität Hamburg",
+     "url": "https://www.bundestag.de/resource/blob/1243560/Stellungnahme-Prof-Dr-Juergen-Zimmerer.pdf",
      "number": null
     }
    ]
@@ -1856,6 +1897,11 @@
     {
      "label": "02 - Deutsche Zoll- und Finanzgewerkschaft - BDZ",
      "url": "https://www.bundestag.de/resource/blob/1230292/02-BDZ.pdf",
+     "number": null
+    },
+    {
+     "label": "05 - Mafianeindanke e.V.",
+     "url": "https://www.bundestag.de/resource/blob/1243366/05-Mafianeindanke-e-V-.pdf",
      "number": null
     },
     {
@@ -13712,7 +13758,6 @@
   "1230686",
   "1231378",
   "1231864",
-  "1238222",
   "1238256",
   "1239438",
   "1243248",
