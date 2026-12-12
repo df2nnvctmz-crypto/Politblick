@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T06:03:31.647Z",
+ "generatedAt": "2026-12-12T01:45:45.105Z",
  "fullCrawlAt": "2026-12-05T17:27:28.505Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -87,6 +87,16 @@
     {
      "label": "21(6)148a - Stellungnahme Jan Holthaus",
      "url": "https://www.bundestag.de/resource/blob/1244560/21-6-148a-Holthaus.pdf",
+     "number": "21(6)148"
+    },
+    {
+     "label": "21(6)148b - Stellungnahme Dr. Jerome Warren",
+     "url": "https://www.bundestag.de/resource/blob/1244844/21-6-148b-Dr-Warren.pdf",
+     "number": "21(6)148"
+    },
+    {
+     "label": "21(6)148c - Stellungnahme Ingeborg Esser",
+     "url": "https://www.bundestag.de/resource/blob/1244846/21-6-148c-Esser.pdf",
      "number": "21(6)148"
     }
    ]
@@ -13706,6 +13716,7 @@
   "1238256",
   "1239438",
   "1243248",
+  "1244386",
   "20250625"
  ]
 }
