@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T20:01:41.411Z",
+ "generatedAt": "2026-12-14T21:22:47.251Z",
  "fullCrawlAt": "2026-12-12T20:01:41.411Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -36,7 +36,7 @@
    "drucksachen": [
     "21/9647"
    ],
-   "expertListUrl": null,
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1245024/SV-Liste.pdf",
    "statements": []
   },
   {
@@ -47,7 +47,18 @@
    "date": "2026-12-16",
    "drucksachen": [],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1233004/261216_liste_sv.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Nationale Anti Doping Agentur Deutschland",
+     "url": "https://www.bundestag.de/resource/blob/1244978/261216_nada.pdf",
+     "number": null
+    },
+    {
+     "label": "World Players Association",
+     "url": "https://www.bundestag.de/resource/blob/1245026/261216_wpa.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1238204",
@@ -60,7 +71,18 @@
     "21/7061"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1239602/Anlage-2-Liste-Auskunftspersonen.pdf",
-   "statements": []
+   "statements": [
+    {
+     "label": "Dr. Susanne Junginger",
+     "url": "https://www.bundestag.de/resource/blob/1245040/21-14-00136-1-Dr-Susanne-Junginger-TransgeschlechtVersorg-nicht-barrierefrei.pdf",
+     "number": null
+    },
+    {
+     "label": "Dr. Kirsten Teren",
+     "url": "https://www.bundestag.de/resource/blob/1245066/21-14-00136-2-Dr-Kirsten-Teren-TransgeschlechtVersorg-nicht-barrierefrei.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1244414",
@@ -71,6 +93,22 @@
    "drucksachen": [],
    "expertListUrl": null,
    "statements": []
+  },
+  {
+   "id": "1244796",
+   "url": "https://www.bundestag.de/ausschuesse/forschung/sitzungen/1244796-1244796",
+   "title": "Fachgespräch: Globale Gesundheit - teilöffentlich",
+   "committee": "Forschung, Technologie, Raumfahrt und Technikfolgenabschätzung",
+   "date": "2026-12-16",
+   "drucksachen": [],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1244802/Liste-der-Expertinnen-und-Experten.pdf",
+   "statements": [
+    {
+     "label": "Stellungnahme der Sachverständigen Julia Stoffner, Brot für die Welt",
+     "url": "https://www.bundestag.de/resource/blob/1245012/21-18-120.pdf",
+     "number": null
+    }
+   ]
   },
   {
    "id": "1232920",
@@ -97,6 +135,26 @@
     {
      "label": "21(6)148c - Stellungnahme Ingeborg Esser",
      "url": "https://www.bundestag.de/resource/blob/1244846/21-6-148c-Esser.pdf",
+     "number": "21(6)148"
+    },
+    {
+     "label": "21(6)148d - Stellungnahme Johanna Kühner",
+     "url": "https://www.bundestag.de/resource/blob/1245010/21-6-148d-Kuehner.pdf",
+     "number": "21(6)148"
+    },
+    {
+     "label": "21(6)148e - Stellungnahme Alena Marie Rathke",
+     "url": "https://www.bundestag.de/resource/blob/1245014/21-6-148e-Rathke.pdf",
+     "number": "21(6)148"
+    },
+    {
+     "label": "21(6)148f - Stellungnahme Prof. Dr. Michael Denga",
+     "url": "https://www.bundestag.de/resource/blob/1245016/21-6-148f-Prof-Dr-Denga.pdf",
+     "number": "21(6)148"
+    },
+    {
+     "label": "21(6)148g - Stellungnahme Mathias Fiedler",
+     "url": "https://www.bundestag.de/resource/blob/1245018/21-6-148g-Fiedler.pdf",
      "number": "21(6)148"
     }
    ]
@@ -315,6 +373,11 @@
     {
      "label": "Stellungnahme von Christian Engelhardt, Landrat des Kreises Bergstraße",
      "url": "https://www.bundestag.de/resource/blob/1222708/Stellungnahme-Engelhardt-HP.pdf",
+     "number": null
+    },
+    {
+     "label": "überarbeitete Stellungnahme von Christian Engelhardt, Landrat des Kreises Bergstraße [nicht barrierefrei]",
+     "url": "https://www.bundestag.de/resource/blob/1244926/Stellungnahme-Engelhardt-HPneu.pdf",
      "number": null
     },
     {
