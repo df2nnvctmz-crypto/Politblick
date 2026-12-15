@@ -1,8 +1,18 @@
 {
- "generatedAt": "2026-12-14T21:22:47.251Z",
+ "generatedAt": "2026-12-15T19:44:47.893Z",
  "fullCrawlAt": "2026-12-12T20:01:41.411Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
+  {
+   "id": "1245260",
+   "url": "https://www.bundestag.de/ausschuesse/sport_und_ehrenamt/anhoerungen/1245260-1245260",
+   "title": "38. Sitzung",
+   "committee": "Sport und Ehrenamt",
+   "date": "2027-01-27",
+   "drucksachen": [],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1245262/270127_liste_sv.pdf",
+   "statements": []
+  },
   {
    "id": "1224840",
    "url": "https://www.bundestag.de/ausschuesse/verkehr/sitzungen/1224840-1224840",
@@ -40,6 +50,16 @@
    "statements": []
   },
   {
+   "id": "1245178",
+   "url": "https://www.bundestag.de/ausschuesse/sport_und_ehrenamt/anhoerungen/1245178-1245178",
+   "title": "37. Sitzung",
+   "committee": "Sport und Ehrenamt",
+   "date": "2027-01-13",
+   "drucksachen": [],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1245192/270113_liste_sv.pdf",
+   "statements": []
+  },
+  {
    "id": "1233002",
    "url": "https://www.bundestag.de/ausschuesse/sport_und_ehrenamt/anhoerungen/1233002-1233002",
    "title": "36. Sitzung",
@@ -54,8 +74,18 @@
      "number": null
     },
     {
+     "label": "Athleten Deutschland",
+     "url": "https://www.bundestag.de/resource/blob/1245154/261216_ad.pdf",
+     "number": null
+    },
+    {
      "label": "World Players Association",
      "url": "https://www.bundestag.de/resource/blob/1245026/261216_wpa.pdf",
+     "number": null
+    },
+    {
+     "label": "Deutscher Behindertensportverband",
+     "url": "https://www.bundestag.de/resource/blob/1245140/261216_dbs.pdf",
      "number": null
     }
    ]
@@ -80,6 +110,11 @@
     {
      "label": "Dr. Kirsten Teren",
      "url": "https://www.bundestag.de/resource/blob/1245066/21-14-00136-2-Dr-Kirsten-Teren-TransgeschlechtVersorg-nicht-barrierefrei.pdf",
+     "number": null
+    },
+    {
+     "label": "Bundesverband Trans*",
+     "url": "https://www.bundestag.de/resource/blob/1245150/21-14-00136-3-Bundesverband-Trans-TransgeschlechtVersorg-nicht-barrierefrei.pdf",
      "number": null
     }
    ]
@@ -106,6 +141,16 @@
     {
      "label": "Stellungnahme der Sachverständigen Julia Stoffner, Brot für die Welt",
      "url": "https://www.bundestag.de/resource/blob/1245012/21-18-120.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Sachverständigen Prof. Dr. Fabian Leendertz, Helmholtz-Institut für One Health (HIOH)",
+     "url": "https://www.bundestag.de/resource/blob/1245208/21-18-122a.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme der Sachverständigen Dr. jur. Beate Sibylle Pfeil, Juristin",
+     "url": "https://www.bundestag.de/resource/blob/1245210/21-18-122b.pdf",
      "number": null
     }
    ]
@@ -13825,6 +13870,7 @@
   "1239438",
   "1243248",
   "1244386",
+  "1245202",
   "20250625"
  ]
 }
