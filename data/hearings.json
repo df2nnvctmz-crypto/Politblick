@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T19:44:47.893Z",
+ "generatedAt": "2026-12-16T09:17:20.006Z",
  "fullCrawlAt": "2026-12-12T20:01:41.411Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -87,6 +87,11 @@
      "label": "Deutscher Behindertensportverband",
      "url": "https://www.bundestag.de/resource/blob/1245140/261216_dbs.pdf",
      "number": null
+    },
+    {
+     "label": "Deutscher Behindertensportverband - leichte Sprache",
+     "url": "https://www.bundestag.de/resource/blob/1245492/26116_dbs_leichte_sprache.pdf",
+     "number": null
     }
    ]
   },
@@ -115,6 +120,11 @@
     {
      "label": "Bundesverband Trans*",
      "url": "https://www.bundestag.de/resource/blob/1245150/21-14-00136-3-Bundesverband-Trans-TransgeschlechtVersorg-nicht-barrierefrei.pdf",
+     "number": null
+    },
+    {
+     "label": "Prof. Dr. Anna Katharina Mangold",
+     "url": "https://www.bundestag.de/resource/blob/1245496/21-14-00136-4-Prof-Dr-Mangold-TransgeschlechtVersorg-nicht-barrierefrei.pdf",
      "number": null
     }
    ]
