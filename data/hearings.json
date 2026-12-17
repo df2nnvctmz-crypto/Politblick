@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T21:18:55.155Z",
+ "generatedAt": "2026-12-17T15:17:12.705Z",
  "fullCrawlAt": "2026-12-12T20:01:41.411Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -35,7 +35,7 @@
     "21/9650",
     "21/4949"
    ],
-   "expertListUrl": null,
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1246092/SV-Liste.pdf",
    "statements": []
   },
   {
@@ -46,8 +46,7 @@
    "date": "2027-01-13",
    "drucksachen": [
     "21/9647",
-    "21/1391",
-    "21/9867"
+    "21/1391"
    ],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1245024/SV-Liste.pdf",
    "statements": []
@@ -60,6 +59,18 @@
    "date": "2027-01-13",
    "drucksachen": [],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1245192/270113_liste_sv.pdf",
+   "statements": []
+  },
+  {
+   "id": "1246018",
+   "url": "https://www.bundestag.de/ausschuesse/a07_finanzen/wp21_a07_Anhoerungen/1246018-1246018",
+   "title": "Anhörung zur Reform der Steuerberaterprüfung",
+   "committee": "Finanzen",
+   "date": "2027-01-13",
+   "drucksachen": [
+    "21/9333"
+   ],
+   "expertListUrl": null,
    "statements": []
   },
   {
@@ -181,7 +192,7 @@
     },
     {
      "label": "Stellungnahme der Sachverständigen Prof. Beate Kampmann, Direktorin des Instituts für internationale Gesundheit und Wissenschaftliche Leiterin des Charité Centre for Global Health",
-     "url": "https://www.bundestag.de/resource/blob/1245864/21-18-122c.pdf",
+     "url": "https://www.bundestag.de/resource/blob/1245944/21-18-122c_neu.pdf",
      "number": null
     }
    ]
