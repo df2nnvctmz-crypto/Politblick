@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-19T14:27:39.980Z",
- "fullCrawlAt": "2026-12-12T20:01:41.411Z",
+ "generatedAt": "2026-12-19T23:20:50.206Z",
+ "fullCrawlAt": "2026-12-19T23:20:50.206Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
   {
@@ -88,6 +88,49 @@
    "statements": []
   },
   {
+   "id": "1231378",
+   "url": "https://www.bundestag.de/ausschuesse/a17_menschenrechte/anhoerungen/1231378-1231378",
+   "title": "Weltweite Lage der Religions- und Weltanschauungsfreiheit",
+   "committee": "Menschenrechte und humanitäre Hilfe",
+   "date": "2026-12-16",
+   "drucksachen": [
+    "21/9330"
+   ],
+   "expertListUrl": null,
+   "statements": [
+    {
+     "label": "Stellungnahme der Sachverständigen Dr. Najat Abed Alsamad",
+     "url": "https://www.bundestag.de/resource/blob/1245450/Stellungnahme-SVe-Abed-Alsamad.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Sachverständigen Dr. phil. Dr. theol. David Berger",
+     "url": "https://www.bundestag.de/resource/blob/1245452/Stellungnahme-SV-Berger.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme der Sachverständigen Dr. phil. Saba-Nur Cheema",
+     "url": "https://www.bundestag.de/resource/blob/1245456/Stellungnahme-SVe-Cheema.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Sachverständigen Dr. Farid Hafez",
+     "url": "https://www.bundestag.de/resource/blob/1245458/Stellungnahme-SV-Hafez.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Sachverständigen Prof. Dr. theol. Dr. phil. mult. Thomas Paul Schirrmacher",
+     "url": "https://www.bundestag.de/resource/blob/1245460/Stellungnahme-SV-Schirrmacher.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme des Sachverständigen Dr. Michael Wiener",
+     "url": "https://www.bundestag.de/resource/blob/1245462/Stellungnahme-SV-Wiener.pdf",
+     "number": null
+    }
+   ]
+  },
+  {
    "id": "1233002",
    "url": "https://www.bundestag.de/ausschuesse/sport_und_ehrenamt/anhoerungen/1233002-1233002",
    "title": "36. Sitzung",
@@ -152,6 +195,42 @@
     {
      "label": "Prof. Dr. Anna Katharina Mangold",
      "url": "https://www.bundestag.de/resource/blob/1245496/21-14-00136-4-Prof-Dr-Mangold-TransgeschlechtVersorg-nicht-barrierefrei.pdf",
+     "number": null
+    }
+   ]
+  },
+  {
+   "id": "1238256",
+   "url": "https://www.bundestag.de/ausschuesse/a22_kultur/oeffentliche_sitzungen/1238256-1238256",
+   "title": "33. Sitzung",
+   "committee": "Kultur und Medien",
+   "date": "2026-12-16",
+   "drucksachen": [],
+   "expertListUrl": null,
+   "statements": [
+    {
+     "label": "Stellungnahme Prof. Hans-Joachim Frey",
+     "url": "https://www.bundestag.de/resource/blob/1244938/Stellungnahme-Prof-Frey.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Prof. Christian Höppner, Deutscher Kulturrat",
+     "url": "https://www.bundestag.de/resource/blob/1244942/Stellungnahme-Prof-Hoeppner.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Lena Krause, FREO – Freie Ensembles und Orchester in Deutschland",
+     "url": "https://www.bundestag.de/resource/blob/1244940/Stellungnahme-Lena-Krause.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Joana Mallwitz, Konzerthausorchester Berlin",
+     "url": "https://www.bundestag.de/resource/blob/1244944/Stellungnahme-Joana-Mallwitz.pdf",
+     "number": null
+    },
+    {
+     "label": "Stellungnahme Steven Walter, Internationale Beethovenfeste Bonn",
+     "url": "https://www.bundestag.de/resource/blob/1244946/Stellungnahme-Steven-Walter.pdf",
      "number": null
     }
    ]
@@ -13911,9 +13990,7 @@
   "1223676",
   "1229464",
   "1230686",
-  "1231378",
   "1231864",
-  "1238256",
   "1239438",
   "1243248",
   "1244386",
