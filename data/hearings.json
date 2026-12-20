@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T05:28:39.561Z",
+ "generatedAt": "2026-12-20T14:44:06.624Z",
  "fullCrawlAt": "2026-12-19T23:20:50.206Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -677,6 +677,8 @@
    "date": "2026-11-25",
    "drucksachen": [
     "21/5828",
+    "21/6344",
+    "21/6361",
     "21/8398",
     "21/8553",
     "21/8869",
