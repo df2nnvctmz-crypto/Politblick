@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T06:01:11.534Z",
+ "generatedAt": "2026-12-21T18:04:54.583Z",
  "fullCrawlAt": "2026-12-19T23:20:50.206Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -11,6 +11,16 @@
    "date": "2027-01-27",
    "drucksachen": [],
    "expertListUrl": "https://www.bundestag.de/resource/blob/1245262/270127_liste_sv.pdf",
+   "statements": []
+  },
+  {
+   "id": "1246592",
+   "url": "https://www.bundestag.de/ausschuesse/a20_tourismus/anhoerungen/1246592-1246592",
+   "title": "Anhörung „Städtetourismus“",
+   "committee": "Tourismus",
+   "date": "2027-01-27",
+   "drucksachen": [],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1246742/Liste-der-SV-angefragt.pdf",
    "statements": []
   },
   {
@@ -677,6 +687,8 @@
    "date": "2026-11-25",
    "drucksachen": [
     "21/5828",
+    "21/6344",
+    "21/6361",
     "21/8398",
     "21/8553",
     "21/8869",
