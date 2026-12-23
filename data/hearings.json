@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T18:04:54.583Z",
+ "generatedAt": "2026-12-23T11:43:58.131Z",
  "fullCrawlAt": "2026-12-19T23:20:50.206Z",
  "source": "https://www.bundestag.de/ausschuesse",
  "hearings": [
@@ -81,6 +81,19 @@
     "21/9333"
    ],
    "expertListUrl": null,
+   "statements": []
+  },
+  {
+   "id": "1246806",
+   "url": "https://www.bundestag.de/ausschuesse/gesundheit/anhoerungen/1246806-1246806",
+   "title": "Anhörung „Sepsis“",
+   "committee": "Gesundheit",
+   "date": "2027-01-13",
+   "drucksachen": [
+    "21/1569",
+    "21/8940"
+   ],
+   "expertListUrl": "https://www.bundestag.de/resource/blob/1246950/Anlage-2-Liste-Auskunftspersonen.pdf",
    "statements": []
   },
   {
